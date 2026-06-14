@@ -1,0 +1,5 @@
+package com.issuetracker.issueservice.controller;
+
+public class UserController {
+
+}

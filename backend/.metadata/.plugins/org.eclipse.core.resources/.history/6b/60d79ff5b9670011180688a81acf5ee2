@@ -1,0 +1,44 @@
+package com.issuetracker.issueservice.controller;
+
+import com.issuetracker.issueservice.model.Issue;
+import com.issuetracker.issueservice.repository.IssueRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/issues")
+@CrossOrigin("*")
+public class IssueController {
+
+    @Autowired
+    private IssueRepository issueRepository;
+
+    @GetMapping
+    public List<Issue> getAllIssues() {
+        return issueRepository.findAll();
+    }
+
+    @PostMapping
+    public Issue createIssue(@RequestBody Issue issue) {
+        return issueRepository.save(issue);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Issue> getIssueById(@PathVariable Long id) {
+        return issueRepository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteIssue(@PathVariable Long id) {
+        if(issueRepository.existsById(id)) {
+            issueRepository.deleteById(id);
+            return ResponseEntity.ok().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

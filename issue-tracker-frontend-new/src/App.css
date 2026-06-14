@@ -1,0 +1,5 @@
+/* App specific layout rules */
+#root {
+  display: block;
+  width: 100%;
+}

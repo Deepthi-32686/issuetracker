@@ -1,0 +1,5 @@
+package com.issuetracker.issueservice.model;
+
+public class Role {
+
+}

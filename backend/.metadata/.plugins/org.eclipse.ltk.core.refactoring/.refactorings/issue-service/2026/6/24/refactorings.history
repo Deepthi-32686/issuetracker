@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;issue-service/src/main/resources/application.yml&apos; to &apos;application.properties&apos;" description="Rename resource &apos;application.yml&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/resources/application.yml" name="application.properties" stamp="1781373476361" updateReferences="true"/>
+</session>

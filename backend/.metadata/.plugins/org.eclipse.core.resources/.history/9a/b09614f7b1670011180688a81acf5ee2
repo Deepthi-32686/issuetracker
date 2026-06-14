@@ -1,0 +1,5 @@
+package com.issuetracker.issueservice.repository;
+
+public interface UserRepository {
+
+}
